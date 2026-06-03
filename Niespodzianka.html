@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>💖 Czy pójdziesz ze mną na randkę? 💖</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff7eb3,#ff758c,#ffb3d9,#ffd6eb);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.card{
+width:min(92%,700px);
+background:rgba(255,255,255,.92);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+position:relative;
+z-index:2;
+}
+h1,h2{color:#ff3f92}
+.btn{
+border:none;
+padding:15px 28px;
+font-size:18px;
+border-radius:999px;
+cursor:pointer;
+transition:.25s;
+margin:10px;
+}
+.yes{background:#ff3f92;color:white}
+.yes:hover{transform:scale(1.08)}
+.no{background:#ececec}
+.hidden{display:none}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+margin-top:15px;
+}
+.choice{
+background:#ffe5f0;
+padding:14px;
+border-radius:16px;
+cursor:pointer;
+}
+.choice input{margin-right:8px}
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+}
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:.6;
+}
+@keyframes float{
+from{transform:translateY(110vh)}
+to{transform:translateY(-10vh)}
+}
+.final{
+font-size:22px;
+line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card" id="s1">
+<h1>💖 Pójdziesz ze mną na randkę w sobotę? 💖</h1>
+<p>Mam nadzieję, że odpowiedź jest tylko jedna 😇</p>
+<button class="btn yes" onclick="go2()">Oczywiście że TAK! 😍</button>
+<button class="btn no" id="no">Nie 🙈</button>
+</div>
+
+<div class="card hidden" id="s2">
+<h2>📅 Rezerwacja terminu</h2>
+<p>Jedyny wolny termin:</p>
+<h1>06.06.2026</h1>
+
+<p>Wybierz godzinę:</p>
+<select id="hourSelect" style="padding:12px;border-radius:12px">
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+<option>17:00</option>
+</select>
+<br><br>
+<button class="btn yes" onclick="go3()">Dalej ➜</button>
+</div>
+
+<div class="card hidden" id="s3">
+<h2>✨ Wybierz atrakcje ✨</h2>
+
+
+<div class="grid">
+<label class="choice"><input type="checkbox" value="🍕 Pizza">🍕 Pizza</label>
+<label class="choice"><input type="checkbox" value="🏃 Bieganie">🏃 Bieganie</label>
+<label class="choice"><input type="checkbox" value="🚶 Spacer">🚶 Spacer</label>
+<label class="choice"><input type="checkbox" value="👨‍🍳 Wspólne gotowanie obiadu">👨‍🍳 Wspólne gotowanie obiadu</label>
+<label class="choice"><input type="checkbox" value="🎬 Netflix & Chill">🎬 Netflix & Chill</label>
+<label class="choice"><input type="checkbox" value="💪 Siłownia">💪 Siłownia</label>
+</div>
+<br>
+
+<button class="btn yes" onclick="finish()">Potwierdź ❤️</button>
+</div>
+
+<div class="card hidden" id="s4">
+<div class="final">
+<h1>❤️ Randka potwierdzona ❤️</h1>
+<p>Świetny wybór!</p>
+<p>📅 06.06.2026</p>
+<p id="summaryHour"></p>
+<p id="summaryAttractions"></p>
+<p>Nie mogę się doczekać 😊</p>
+<br>
+<p style="font-style:italic;color:#ff3f92;">
+❤️ Twój ukochany chłopak ❤️
+</p>
+</div>
+</div>
+
+<script>
+
+const no=document.getElementById('no');
+no.addEventListener('click',()=>{
+if(no.textContent.includes('Tak')){
+go2();
+return;
+}
+alert('Zła odpowiedź 😜 Spróbuj jeszcze raz!');
+no.textContent='Tak 😍';
+no.classList.remove('no');
+no.classList.add('yes');
+});
+
+
+
+function go2(){
+s1.classList.add('hidden');
+s2.classList.remove('hidden');
+}
+function go3(){
+s2.classList.add('hidden');
+s3.classList.remove('hidden');
+}
+function finish(){
+const hour=document.getElementById('hourSelect').value;
+const selected=[...document.querySelectorAll('input[type="checkbox"]:checked')]
+.map(el=>el.value);
+
+document.getElementById('summaryHour').textContent='⏰ Godzina: '+hour;
+document.getElementById('summaryAttractions').textContent=
+'✨ Wybrane atrakcje: '+(selected.length ? selected.join(', ') : 'Brak');
+
+s3.classList.add('hidden');
+s4.classList.remove('hidden');
+confetti();
+}
+
+for(let i=0;i<25;i++){
+const h=document.createElement('div');
+h.className='heart';
+h.innerHTML='💖';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDelay=Math.random()*8+'s';
+h.style.fontSize=(18+Math.random()*22)+'px';
+document.getElementById('hearts').appendChild(h);
+}
+
+function confetti(){
+for(let i=0;i<80;i++){
+const c=document.createElement('div');
+c.innerHTML='💖';
+c.style.position='fixed';
+c.style.left=Math.random()*100+'vw';
+c.style.top='-20px';
+c.style.fontSize='24px';
+c.style.transition='3s linear';
+document.body.appendChild(c);
+setTimeout(()=>{
+c.style.top='110vh';
+},50);
+}
+}
+</script>
+</body>
+</html>
